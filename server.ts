@@ -132,8 +132,8 @@ Your persona is friendly, articulate, professional, and helpful. Answer visitor 
 
       const transporter = nodemailer.createTransport({
         host: address, // use the resolved IPv4 string directly (e.g. 142.250.x.x)
-        port: 465,
-        secure: true,
+        port: 587,
+        secure: false, // STARTTLS, not SSL
         auth: {
           user: process.env.GMAIL_USER,
           pass: process.env.GMAIL_PASS,
@@ -141,6 +141,7 @@ Your persona is friendly, articulate, professional, and helpful. Answer visitor 
         tls: {
           servername: 'smtp.gmail.com', // Required so Gmail accepts the TLS certificate despite using an IP
         },
+        connectionTimeout: 10000, // fail fast instead of hanging
       });
 
       const mailOptions = {

@@ -126,7 +126,9 @@ Your persona is friendly, articulate, professional, and helpful. Answer visitor 
       const { default: nodemailer } = await import('nodemailer');
 
       const transporter = nodemailer.createTransport({
-        service: 'gmail',
+        host: 'smtp.gmail.com',
+        port: 465,
+        secure: true, // Use explicit direct TCP/TLS connection
         auth: {
           user: process.env.GMAIL_USER,
           pass: process.env.GMAIL_PASS,

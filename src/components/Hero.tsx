@@ -14,11 +14,11 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
     >
       {/* Parallax Blobs Background */}
       <div
-        className="blob-glow w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] top-10 left-[-100px] sm:left-10 animate-pulse"
+        className="blob-glow w-[300px] h-[300px] sm:w-[500px] sm:h-[500px] top-10 -left-[100px] sm:left-10 animate-pulse"
         style={{ animationDuration: "4s" }}
       ></div>
       <div
-        className="blob-glow w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] bottom-10 right-[-50px] sm:right-20 animate-pulse"
+        className="blob-glow w-[250px] h-[250px] sm:w-[400px] sm:h-[400px] bottom-10 -right-[50px] sm:right-20 animate-pulse"
         style={{ animationDuration: "6s" }}
       ></div>
 
@@ -72,7 +72,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
 
         {/* Right Avatar Column */}
 <div className="lg:col-span-5 flex justify-center lg:justify-end mt-8 lg:mt-0">
-  <div className="relative w-full max-w-[320px] top-[-100px] sm:max-w-[400px] aspect-square rounded-3xl overflow-hidden">
+  <div className="relative w-full max-w-[320px] lg:-top-[100px] sm:max-w-[400px] aspect-square rounded-3xl overflow-hidden">
    <img
   src="/avatar-bust.png"
   alt="3D Avatar Bust"

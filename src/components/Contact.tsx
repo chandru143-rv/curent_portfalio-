@@ -100,7 +100,7 @@ export const Contact: React.FC = () => {
         {/* LEFT PANEL: 3D Workspace Visual (45% ~ col-span-5) */}
         <div className="lg:col-span-6 bg-[#0A0A0A] relative flex flex-col items-center justify-start pt-12 lg:pt-20 pb-12 px-4 sm:px-8 z-10 border-r border-[#111] order-2 lg:order-1">
            
-           <ComputerVisual className="mt-70" />
+           <ComputerVisual className="lg:mt-32" />
 
            {/* Edge Vignette overlay for left panel specifically */}
            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_40%,#000000_100%)] pointer-events-none z-20 hidden lg:block"></div>

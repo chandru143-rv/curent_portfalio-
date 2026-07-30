@@ -13,7 +13,7 @@ export const ComputerVisual: React.FC<ComputerVisualProps> = ({ className = '' }
   return (
     <div className={`relative flex flex-col items-center justify-center p-2 sm:p-6 text-zinc-100 ${className}`}>
       {/* Main Wide Container matching Reference Composition: wider than tall, e.g. ~850px wide x ~520px tall */}
-      <div className="relative w-full max-w-[880px] h-[480px] sm:h-[540px] md:h-[580px] flex items-center justify-center overflow-hidden rounded-2xl bg-[#08070a] border border-zinc-800/80 shadow-2xl shadow-violet-950/20 group">
+      <div className="relative w-full max-w-[880px] h-[340px] sm:h-[540px] md:h-[580px] flex items-center justify-center overflow-hidden rounded-2xl bg-[#08070a] border border-zinc-800/80 shadow-2xl shadow-violet-950/20 group">
         
         {/* 1. WALL PANEL TEXTURE (Opacity increased to 0.06 for faint visibility) */}
         <div 
@@ -69,7 +69,7 @@ export const ComputerVisual: React.FC<ComputerVisualProps> = ({ className = '' }
         </div>
 
         {/* 6. SCENE WRAPPER (Scale boosted to 0.75 - 0.95 so 3D depth & details read clearly) */}
-        <div className="relative z-10 w-full h-full flex flex-col items-center justify-center transform scale-[0.75] sm:scale-[0.85] md:scale-[0.95] transition-transform duration-500">
+        <div className="relative z-10 w-full h-full flex flex-col items-center justify-center transform scale-50 sm:scale-75 md:scale-95 transition-transform duration-500">
 
           {/* MONITOR SETUP */}
           <div className="relative flex flex-col items-center">

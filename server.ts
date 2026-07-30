@@ -119,36 +119,27 @@ Your persona is friendly, articulate, professional, and helpful. Answer visitor 
         return res.status(400).json({ error: 'Name, email, and message are required' });
       }
 
-      if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
-        return res.status(500).json({ error: 'Email not configured. Please set GMAIL_USER and GMAIL_PASS in .env' });
+      if (!process.env.RESEND_API_KEY) {
+        return res.status(500).json({ error: 'Email not configured. Please set RESEND_API_KEY in .env' });
       }
 
-      const { default: nodemailer } = await import('nodemailer');
+      const { Resend } = await import('resend');
+      const resend = new Resend(process.env.RESEND_API_KEY);
 
-      const transporter = nodemailer.createTransport({
-        service: 'gmail',
-        auth: {
-          user: process.env.GMAIL_USER,
-          pass: process.env.GMAIL_PASS,
-        },
-        connectionTimeout: 10000,
-        greetingTimeout: 10000,
-        socketTimeout: 10000,
+      await resend.emails.send({
+        from: 'Portfolio Contact <onboarding@resend.dev>',
+        to: 'vchandrukadambur71@gmail.com',
+        replyTo: email,
+        subject: `Portfolio Contact: ${subject || 'New message from ' + name}`,
+        html: `<p><strong>Name:</strong> ${name}</p>
+               <p><strong>Email:</strong> ${email}</p>
+               <p><strong>Message:</strong> ${message}</p>`,
       });
 
-      const mailOptions = {
-        from: `"${name}" <${process.env.GMAIL_USER}>`, // Send through authenticated user
-        to: process.env.GMAIL_USER, // Receive it at the same Gmail address
-        replyTo: email, // Reply directly to the sender
-        subject: `Portfolio Contact: ${subject || 'New Message'}`,
-        text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
-      };
-
-      await transporter.sendMail(mailOptions);
       return res.json({ success: true });
     } catch (error: any) {
       console.error('Error in /api/contact:', error);
-      return res.status(500).json({ error: 'Failed to send email' });
+      return res.status(500).json({ error: 'Failed to send email: ' + error.message });
     }
   });
 

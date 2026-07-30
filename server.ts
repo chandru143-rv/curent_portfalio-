@@ -2,6 +2,10 @@ import express from 'express';
 import path from 'path';
 import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
+import dns from 'dns';
+
+// Force IPv4 resolution to prevent Nodemailer IPv6 ENETUNREACH errors on Render
+dns.setDefaultResultOrder('ipv4first');
 
 dotenv.config();
 

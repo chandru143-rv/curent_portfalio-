@@ -1,0 +1,15 @@
+- [x] Refactor `ComputerVisual.tsx` to photorealistic 3D environment:
+  - Add layered parallax depth.
+  - Dark metallic gradient bezel & glass reflection.
+  - Desk surface with monitor reflection & edge highlight.
+  - Add ambient purple LED background glow and vignette.
+  - Implement noise texture overlay (hidden on mobile).
+  - Include keyboard and mouse with RGB underglow.
+- [x] Refactor `Contact.tsx` for tabbed Right Panel:
+  - Add `role="tablist"` toggle buttons (Info vs Enquiry Form).
+  - Implement height transition using `scrollHeight` ref measurement.
+  - Ensure claymorphism design adapts to the active tab cleanly.
+  - Ensure mobile layout collapses and simplifies cleanly.
+- [x] Verification:
+  - Validate mobile height limit.
+  - Confirm tab switching is smooth without layout snapping.

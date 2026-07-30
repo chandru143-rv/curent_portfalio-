@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Tech Event Poster Theme Fonts */
+    --font-poster: "Anton", sans-serif;
+    --font-logo: "Space Grotesk", sans-serif;
+    --font-body: "Inter", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+    --font-code: "JetBrains Mono", monospace;
+
+    /* Tech Event Poster Theme Colors (Strict Dark Mode) */
+    --color-bg-base: #000000;
+    --color-surface-start: #0d0d0d;
+    --color-surface-end: #1a1a1a;
+    --color-primary: #8b2fe0;
+    --color-primary-hover: #c084fc;
+    --color-text-heading: #ffffff;
+    --color-text-body: #a1a1aa;
+    --color-text-muted: #71717a;
+    --color-border: #27272a;
+
+    --scroll-track: #000000;
+    --scroll-thumb: #27272a;
+    --scroll-thumb-hover: #8b2fe0;
+  }
+
+  html, body {
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-bg-base);
+    color: var(--color-text-body);
+    /* Strict Dark mode enforces color-scheme */
+    color-scheme: dark;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-logo);
+    color: var(--color-text-heading);
+    letter-spacing: 0.01em;
+  }
+}
+
+/* Typography Utilities */
+.font-poster {
+  font-family: var(--font-poster);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.font-logo {
+  font-family: var(--font-logo);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+/* Flat Card Base (overrides old claymorphism) */
+.clay-card,
+.glass-card {
+  background-color: var(--color-surface-start);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.clay-card-hover:hover,
+.glass-card-hover:hover {
+  border-color: var(--color-primary);
+}
+
+/* Flat Button Base (overrides old claymorphism) */
+.clay-btn {
+  background-color: var(--color-surface-start);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.clay-btn:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-end);
+}
+
+/* Event Poster CTA Button / Primary Button */
+.btn-primary {
+  background: linear-gradient(135deg, #6d5ae6, #8b2fe0);
+  color: #ffffff;
+  border-radius: 9999px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(109, 90, 230, 0.4);
+}
+
+/* Glowing Blob Utility */
+.blob-glow {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #c084fc);
+  filter: blur(100px);
+  opacity: 0.4;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Glass Nav */
+.glass-nav {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% auto;
+  transition: background-position 0.3s ease;
+}
+
+.animate-shimmer:hover {
+  animation: shimmer 1.5s linear infinite;
+}
+
+.font-code {
+  font-family: var(--font-code);
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes screen-flicker {
+  0% {
+    opacity: 0.98;
+  }
+  5% {
+    opacity: 0.95;
+  }
+  10% {
+    opacity: 0.99;
+  }
+  15% {
+    opacity: 0.98;
+  }
+  100% {
+    opacity: 0.98;
+  }
+}
+
+.animate-flicker {
+  animation: screen-flicker 10s infinite;
+}

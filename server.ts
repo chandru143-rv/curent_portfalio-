@@ -124,24 +124,16 @@ Your persona is friendly, articulate, professional, and helpful. Answer visitor 
       }
 
       const { default: nodemailer } = await import('nodemailer');
-      const { promisify } = await import('util');
-      const lookup = promisify(dns.lookup);
-
-      // Absolutely guarantee IPv4 by manually resolving the IP address
-      const { address } = await lookup('smtp.gmail.com', { family: 4 });
 
       const transporter = nodemailer.createTransport({
-        host: address, // use the resolved IPv4 string directly (e.g. 142.250.x.x)
-        port: 587,
-        secure: false, // STARTTLS, not SSL
+        service: 'gmail',
         auth: {
           user: process.env.GMAIL_USER,
           pass: process.env.GMAIL_PASS,
         },
-        tls: {
-          servername: 'smtp.gmail.com', // Required so Gmail accepts the TLS certificate despite using an IP
-        },
-        connectionTimeout: 10000, // fail fast instead of hanging
+        connectionTimeout: 10000,
+        greetingTimeout: 10000,
+        socketTimeout: 10000,
       });
 
       const mailOptions = {
